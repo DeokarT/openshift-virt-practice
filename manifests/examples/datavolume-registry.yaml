@@ -1,0 +1,17 @@
+# Registry import. CDI copies the container disk into a PVC. This can be large.
+# Confirm the image tag before applying.
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: DataVolume
+metadata:
+  name: fedora-imported
+  namespace: openshift-virt-lab
+spec:
+  source:
+    registry:
+      url: docker://quay.io/kubevirt/fedora-cloud-container-disk-demo:latest
+  storage:
+    accessModes:
+      - ReadWriteOnce
+    resources:
+      requests:
+        storage: 30Gi

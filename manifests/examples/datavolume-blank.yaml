@@ -1,0 +1,15 @@
+# Blank disk for CDI practice. Not included in `oc apply -k manifests/lab`.
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: DataVolume
+metadata:
+  name: practice-blank
+  namespace: openshift-virt-lab
+spec:
+  source:
+    blank: {}
+  storage:
+    accessModes:
+      - ReadWriteOnce
+    resources:
+      requests:
+        storage: 10Gi

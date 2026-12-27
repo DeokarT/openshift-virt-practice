@@ -1,0 +1,13 @@
+# Channel "stable" tracks the OpenShift Virtualization release that matches
+# this cluster. Do not pin startingCSV unless you intend to install one exact build.
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: hco-operatorhub
+  namespace: openshift-cnv
+spec:
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace
+  name: kubevirt-hyperconverged
+  channel: stable
+  installPlanApproval: Automatic

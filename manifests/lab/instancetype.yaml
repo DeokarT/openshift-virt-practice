@@ -1,0 +1,26 @@
+# Namespaced instance type. CPU and memory set here cannot be overridden on the VM.
+apiVersion: instancetype.kubevirt.io/v1beta1
+kind: VirtualMachineInstancetype
+metadata:
+  name: practice.small
+  namespace: openshift-virt-lab
+  labels:
+    app.kubernetes.io/part-of: openshift-virt-practice
+spec:
+  cpu:
+    guest: 1
+  memory:
+    guest: 2Gi
+---
+apiVersion: instancetype.kubevirt.io/v1beta1
+kind: VirtualMachinePreference
+metadata:
+  name: practice.linux
+  namespace: openshift-virt-lab
+  labels:
+    app.kubernetes.io/part-of: openshift-virt-practice
+spec:
+  devices:
+    preferredDiskBus: virtio
+    preferredInterfaceModel: virtio
+  preferredTerminationGracePeriodSeconds: 120

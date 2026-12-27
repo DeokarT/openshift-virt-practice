@@ -1,0 +1,8 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# HyperConverged is applied in a second step, after the CSV is Succeeded
+# and the CRD exists. See docs/install.md.
+resources:
+  - namespace.yaml
+  - operatorgroup.yaml
+  - subscription.yaml

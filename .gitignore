@@ -1,0 +1,12 @@
+.DS_Store
+*.swp
+kubeconfig
+kubeconfig*
+*.kubeconfig
+credentials
+credentials.*
+.env
+.env.*
+*.local
+__pycache__/
+.venv/

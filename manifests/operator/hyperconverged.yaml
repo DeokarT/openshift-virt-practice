@@ -1,0 +1,10 @@
+# OpenShift Virtualization 4.22 and later serve hco.kubevirt.io/v1.
+# On 4.21 and earlier, change apiVersion to hco.kubevirt.io/v1beta1.
+# The name must be kubevirt-hyperconverged. Apply this only when
+# `oc get hyperconverged -n openshift-cnv` does not already list it.
+apiVersion: hco.kubevirt.io/v1
+kind: HyperConverged
+metadata:
+  name: kubevirt-hyperconverged
+  namespace: openshift-cnv
+spec: {}

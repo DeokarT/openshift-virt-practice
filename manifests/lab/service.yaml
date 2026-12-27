@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fedora-practice
+  namespace: openshift-virt-lab
+  labels:
+    app.kubernetes.io/part-of: openshift-virt-practice
+spec:
+  selector:
+    app: fedora-practice
+  ports:
+    - name: ssh
+      port: 22
+      targetPort: 22

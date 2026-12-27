@@ -1,0 +1,13 @@
+# Confirm the API on the cluster first:
+#   oc explain virtualmachinesnapshot
+# Recent OpenShift Virtualization releases serve snapshot.kubevirt.io/v1beta1.
+apiVersion: snapshot.kubevirt.io/v1beta1
+kind: VirtualMachineSnapshot
+metadata:
+  name: fedora-practice-snap
+  namespace: openshift-virt-lab
+spec:
+  source:
+    apiGroup: kubevirt.io
+    kind: VirtualMachine
+    name: fedora-practice

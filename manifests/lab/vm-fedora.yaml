@@ -1,0 +1,56 @@
+# Halted on purpose. Applying this file does not start a guest or pull the disk.
+# Start it with: virtctl start fedora-practice -n openshift-virt-lab
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: fedora-practice
+  namespace: openshift-virt-lab
+  labels:
+    app: fedora-practice
+    app.kubernetes.io/part-of: openshift-virt-practice
+spec:
+  runStrategy: Halted
+  instancetype:
+    kind: VirtualMachineInstancetype
+    name: practice.small
+  preference:
+    kind: VirtualMachinePreference
+    name: practice.linux
+  template:
+    metadata:
+      labels:
+        app: fedora-practice
+        app.kubernetes.io/part-of: openshift-virt-practice
+    spec:
+      evictionStrategy: LiveMigrateIfPossible
+      domain:
+        devices:
+          interfaces:
+            - name: default
+              masquerade: {}
+              ports:
+                - name: ssh
+                  port: 22
+          disks:
+            - name: rootdisk
+              disk:
+                bus: virtio
+            - name: cloudinit
+              disk:
+                bus: virtio
+      networks:
+        - name: default
+          pod: {}
+      volumes:
+        - name: rootdisk
+          containerDisk:
+            image: quay.io/kubevirt/fedora-cloud-container-disk-demo:latest
+        - name: cloudinit
+          cloudInitNoCloud:
+            userData: |
+              #cloud-config
+              user: fedora
+              password: ChangeMe-lab-only
+              chpasswd:
+                expire: true
+              ssh_pwauth: true

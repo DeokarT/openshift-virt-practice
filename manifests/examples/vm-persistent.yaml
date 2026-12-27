@@ -1,0 +1,52 @@
+# Persistent root disk via a dataVolumeTemplate. The import starts when the VM
+# object is created, even if runStrategy is Halted.
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: fedora-persistent
+  namespace: openshift-virt-lab
+  labels:
+    app: fedora-persistent
+spec:
+  runStrategy: Halted
+  instancetype:
+    kind: VirtualMachineInstancetype
+    name: practice.small
+  preference:
+    kind: VirtualMachinePreference
+    name: practice.linux
+  dataVolumeTemplates:
+    - metadata:
+        name: fedora-persistent-root
+      spec:
+        source:
+          registry:
+            url: docker://quay.io/kubevirt/fedora-cloud-container-disk-demo:latest
+        storage:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 30Gi
+  template:
+    metadata:
+      labels:
+        app: fedora-persistent
+    spec:
+      evictionStrategy: LiveMigrateIfPossible
+      domain:
+        devices:
+          interfaces:
+            - name: default
+              masquerade: {}
+          disks:
+            - name: rootdisk
+              disk:
+                bus: virtio
+      networks:
+        - name: default
+          pod: {}
+      volumes:
+        - name: rootdisk
+          dataVolume:
+            name: fedora-persistent-root

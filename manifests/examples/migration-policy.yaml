@@ -1,0 +1,15 @@
+# Cluster-scoped. Matches only the practice namespace.
+# Live migration still requires shared ReadWriteMany storage (or a containerDisk
+# that virt-launcher can pull on the destination).
+apiVersion: migrations.kubevirt.io/v1alpha1
+kind: MigrationPolicy
+metadata:
+  name: practice-live-migration
+spec:
+  allowAutoConverge: true
+  bandwidthPerMigration: 64Mi
+  completionTimeoutPerGiB: 800
+  selectors:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: openshift-virt-lab
