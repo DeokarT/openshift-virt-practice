@@ -52,4 +52,5 @@ oc get pvc -n openshift-virt-lab -o custom-columns=NAME:.metadata.name,MODE:.sta
 oc api-resources | grep -E 'virtualmachine|datavolume|hyperconverged|instancetype'
 virtctl version
 oc get vm,vmi,dv,pvc -n openshift-virt-lab
+oc get events -n openshift-virt-lab --sort-by=.lastTimestamp
 ```
